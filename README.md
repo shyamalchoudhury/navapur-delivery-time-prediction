@@ -1,3 +1,5 @@
+![AI Confluence 2026 - IIT Guwahati](./preview.png)
+
 # Navapur delivery time prediction
 
 **AI Confluence 2026 Hackathon · IIT Guwahati · Solo online entry**
