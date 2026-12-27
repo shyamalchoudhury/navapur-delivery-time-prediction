@@ -1,76 +1,48 @@
-# Navapur Delivery Time Prediction
+# Navapur delivery time prediction
 
-A machine learning project developed for the AI Confluence 2026 Hackathon at IIT Guwahati. The goal is to predict food delivery times using information about orders, restaurants, delivery locations and riders.
+**AI Confluence 2026 Hackathon · IIT Guwahati · Solo online entry**
 
-## About the Project
+How long will a food order take to arrive? I used restaurant, rider, location and order data to predict `delivery_minutes` for 33,061 orders in Navapur.
 
-I participated in the online category as an individual. I started with a simple regression model and gradually improved the predictions through data preprocessing, feature engineering, model experimentation and ensembling.
-
-## Dataset
-
-The competition provided:
-- 77,382 training records
-- 33,061 test records
-- Target variable: `delivery_minutes`
-- Evaluation metric: Root Mean Squared Error (RMSE)
-
-Only the competition-provided datasets were used for model development.
-
-## Methodology
-
-1. Cleaned inconsistent categorical values and handled missing data.
-2. Standardized different timestamp formats and extracted time-related features.
-3. Calculated geographical distances between restaurants and delivery locations.
-4. Created features representing local order demand, restaurant locations, rider workload and route activity.
-5. Experimented with CatBoost and LightGBM regression models.
-6. Combined selected models and applied residual correction to improve prediction accuracy.
-7. Trained the final selected models on the complete training dataset.
+[Explore the notebook](AI_Confluence_2026_Fleet_Ensemble.ipynb) · [Open in Colab](https://colab.research.google.com/github/shyamalchoudhury/navapur-delivery-time-prediction/blob/f8fc3e4e421a00de8e5796a855a44c6ce69d796b/AI_Confluence_2026_Fleet_Ensemble.ipynb)
 
 ## Results
 
-| Metric | Result |
-|---|---:|
-| Initial public RMSE | 9.57161 |
-| Best development validation RMSE | 5.67597 |
-| Best public leaderboard RMSE | 5.66033 |
-| Public online rank | 6th |
-| Public RMSE reduction | 40.9% |
+**13th overall on the private leaderboard** for prediction performance in the AI Confluence 2026 team report. Judging and awards were separate.
 
-The development validation score was used for model selection. The public leaderboard rank is provisional and does not represent the final private ranking.
+| Metric | Public (~30% of orders) | Private (~70% of orders) |
+|---|---:|---:|
+| Overall rank | 15th | 13th |
+| RMSE (minutes) | 5.66033 | 5.58884 |
+| Mean absolute error (minutes) | 3.79736 | 3.80181 |
+| Median absolute error (minutes) | 2.62775 | 2.68592 |
+| Within 5 minutes | 75.4% | 75.0% |
+| Within 10 minutes | 93.5% | 93.6% |
 
-## Technologies Used
+The eighth submission earned both best scores. Public RMSE fell **40.9%** from 9.57161 to 5.66033 across eight submissions. My best development validation RMSE was 5.67597 minutes.
 
-- Python
-- Pandas and NumPy
-- Scikit-learn
-- CatBoost
-- LightGBM
-- SciPy
-- Google Colab
+On the private split, 6.4% of estimates missed by more than 10 minutes. Those orders accounted for 56.4% of total squared error. My next step would be to compare the frequency of these large misses by time of day and trip distance.
 
-## How to Reproduce
+## Approach
 
-1. Open the [final notebook in Google Colab](https://colab.research.google.com/github/shyamalchoudhury/navapur-delivery-time-prediction/blob/f8fc3e4e421a00de8e5796a855a44c6ce69d796b/AI_Confluence_2026_Fleet_Ensemble.ipynb).
-2. Run the dependency installation cell.
-3. Upload the official `train.csv` and `test.csv` files.
-4. Run the notebook cells in sequence.
-5. Download the generated `submission_fleet_best.csv`.
+I used only the competition data, including 77,382 labeled training rows.
 
-Full training on a CPU can take substantial time.
+1. Standardize timestamps, clean categorical labels and handle missing values.
+2. Calculate pickup-to-drop-off distances and extract time features.
+3. Describe the delivery context with local order demand, restaurant locations, rider workload and route activity.
+4. Compare CatBoost and LightGBM models, combine predictions and model residual errors.
+5. Retrain selected models on all labeled rows and blend predictions for the test set.
 
-## Project Files
+## Run the pipeline
 
-- `AI_Confluence_2026_Fleet_Ensemble.ipynb` — Final model pipeline and reproduction steps.
-- `submission_fleet_best.csv` — Final candidate predictions.
+Open the Colab link above, run the dependency cell and upload the official `train.csv` and `test.csv`. Run the remaining cells in order. Allow substantial time for CPU training.
 
-## Key Learnings
+Download `submission_fleet_best.csv`. The notebook checks for 33,061 rows, two columns, unique order IDs and finite delivery estimates.
 
-This project helped me understand how data quality, feature engineering, model selection and validation influence the accuracy of a machine learning model. Geographical and operational features were particularly useful in improving delivery time predictions.
-
-AI coding assistance was used during development and experimentation.
+**Tools** · Python, pandas, NumPy, SciPy, scikit-learn, CatBoost, LightGBM and Google Colab.
 
 ## Author
 
-**Shyamal Choudhury**  
-MCA Student | AI & Machine Learning Enthusiast  
-Royal Global University, Assam
+[Shyamal Choudhury](https://github.com/shyamalchoudhury) · MCA student, Royal Global University, Assam
+
+I used AI coding assistance during development and experimentation.
